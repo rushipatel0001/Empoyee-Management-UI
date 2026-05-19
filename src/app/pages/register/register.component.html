@@ -1,0 +1,228 @@
+<div class="container mt-5" style="max-width: 500px;">
+
+  <div class="card shadow p-4 rounded-4">
+
+    <h2 class="text-center mb-4">
+      Employee Registration
+    </h2>
+
+    <form [formGroup]="registerForm">
+
+      <!-- NAME -->
+
+      <div class="mb-3">
+
+        <label class="form-label">
+          Full Name
+        </label>
+
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Enter Full Name"
+          formControlName="name"
+        >
+
+        <div
+          class="text-danger mt-1"
+          *ngIf="
+            registerForm.get('name')?.touched &&
+            registerForm.get('name')?.invalid
+          "
+        >
+
+          <small
+            *ngIf="
+              registerForm.get('name')?.errors?.['required']
+            "
+          >
+            Name is required
+          </small>
+
+        </div>
+
+      </div>
+
+      <!-- EMAIL -->
+
+      <div class="mb-3">
+
+        <label class="form-label">
+          Email
+        </label>
+
+        <input
+          type="email"
+          class="form-control"
+          placeholder="Enter Email"
+          formControlName="email"
+        >
+
+        <div
+          class="text-danger mt-1"
+          *ngIf="
+            registerForm.get('email')?.touched &&
+            registerForm.get('email')?.invalid
+          "
+        >
+
+          <small
+            *ngIf="
+              registerForm.get('email')?.errors?.['required']
+            "
+          >
+            Email is required
+          </small>
+
+          <small
+            *ngIf="
+              registerForm.get('email')?.errors?.['email']
+            "
+          >
+            Invalid email format
+          </small>
+
+        </div>
+
+      </div>
+
+      <!-- PASSWORD -->
+
+      <div class="mb-3">
+
+        <label class="form-label">
+          Password
+        </label>
+
+        <input
+          type="password"
+          class="form-control"
+          placeholder="Enter Password"
+          formControlName="password"
+        >
+
+        <div
+          class="text-danger mt-1"
+          *ngIf="
+            registerForm.get('password')?.touched &&
+            registerForm.get('password')?.invalid
+          "
+        >
+
+          <small
+            *ngIf="
+              registerForm.get('password')?.errors?.['required']
+            "
+          >
+            Password is required
+          </small>
+
+          <small
+            *ngIf="
+              registerForm.get('password')?.errors?.['minlength']
+            "
+          >
+            Password must be minimum 5 characters
+          </small>
+
+        </div>
+
+      </div>
+
+      <!-- ROLE -->
+
+      <div class="mb-3">
+
+        <label class="form-label">
+          Role
+        </label>
+
+        <select
+          class="form-select"
+          formControlName="role"
+        >
+
+          <option value="">
+            Select Role
+          </option>
+
+          <option value="ROLE_ADMIN">
+            Admin
+          </option>
+
+          <option value="ROLE_EMPLOYEE">
+            Employee
+          </option>
+
+        </select>
+
+        <div
+          class="text-danger mt-1"
+          *ngIf="
+            registerForm.get('role')?.touched &&
+            registerForm.get('role')?.invalid
+          "
+        >
+
+          <small
+            *ngIf="
+              registerForm.get('role')?.errors?.['required']
+            "
+          >
+            Role is required
+          </small>
+
+        </div>
+
+      </div>
+
+      <!-- ERROR MESSAGE -->
+
+      <div
+        class="alert alert-danger"
+        *ngIf="errorMessage"
+      >
+        {{ errorMessage }}
+      </div>
+
+      <!-- SUCCESS MESSAGE -->
+
+      <div
+        class="alert alert-success"
+        *ngIf="successMessage"
+      >
+        {{ successMessage }}
+      </div>
+
+      <!-- BUTTON -->
+
+      <button
+        type="button"
+        class="btn btn-success w-100"
+        (click)="register()"
+      >
+        Register
+      </button>
+
+      <!-- LOGIN LINK -->
+
+      <div class="text-center mt-3">
+
+        <span>
+          Already have an account?
+        </span>
+
+        <a
+          routerLink="/login"
+          class="text-decoration-none ms-1"
+        >
+          Login
+        </a>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
